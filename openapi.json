@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "VerseDB API Documentation",
-    "description": "REST API for accessing comic book data, managing collections, and building integrations with VerseDB.",
+    "description": "REST API for accessing comics and manga data, managing collections, and building integrations with VerseDB.",
     "version": "1.0.0",
     "license": {
       "name": "VerseDB API Terms of Service",
@@ -21,31 +21,31 @@
     },
     {
       "name": "Titles",
-      "description": "\nEndpoints for browsing comic book titles (franchises/properties).\n\nA title represents a franchise (e.g., \"Batman\"), which may have multiple series under it."
+      "description": "\nEndpoints for browsing comics and manga titles (franchises/properties).\n\nA title represents a franchise (e.g., \"Batman\"), which may have multiple series under it."
     },
     {
       "name": "Series",
-      "description": "\nEndpoints for browsing and searching comic book series.\n\nA series represents a specific volume or run of a title (e.g., \"Amazing Spider-Man (2018)\")."
+      "description": "\nEndpoints for browsing and searching comics and manga series.\n\nA series represents a specific volume or run of a title (e.g., \"Amazing Spider-Man (2018)\", \"One Piece (2003)\")."
     },
     {
       "name": "Issues",
-      "description": "\nEndpoints for browsing and searching comic book issues.\n\nAn issue is a single publication in a series (e.g., \"Amazing Spider-Man #1\")."
+      "description": "\nEndpoints for browsing and searching comic issues and manga volumes.\n\nAn issue is a single publication in a series (e.g., \"Amazing Spider-Man #1\", \"One Piece Vol. 1\")."
     },
     {
       "name": "Publishers",
-      "description": "\nEndpoints for browsing comic book publishers."
+      "description": "\nEndpoints for browsing comics and manga publishers."
     },
     {
       "name": "Imprints",
-      "description": "\nEndpoints for browsing comic book imprints (publisher sub-brands, e.g.,\nVertigo under DC, Icon under Marvel)."
+      "description": "\nEndpoints for browsing comics and manga imprints (publisher sub-brands, e.g.,\nVertigo under DC, Icon under Marvel)."
     },
     {
       "name": "Creators",
-      "description": "\nEndpoints for browsing and searching comic book creators.\n\nCreators include writers, artists, colorists, letterers, editors, and other roles."
+      "description": "\nEndpoints for browsing and searching comics and manga creators.\n\nCreators include writers, artists, colorists, letterers, editors, and other roles."
     },
     {
       "name": "Characters",
-      "description": "\nEndpoints for browsing and searching comic book characters.\n\nCharacters include heroes, villains, and supporting characters across all publishers."
+      "description": "\nEndpoints for browsing and searching comics and manga characters.\n\nCharacters include heroes, villains, and supporting characters across all publishers."
     },
     {
       "name": "Teams",
@@ -61,7 +61,7 @@
     },
     {
       "name": "Events",
-      "description": "\nEndpoints for browsing comic conventions and store events."
+      "description": "\nEndpoints for browsing conventions and store events."
     },
     {
       "name": "Key Issue Reasons",
@@ -73,15 +73,15 @@
     },
     {
       "name": "Podcasts",
-      "description": "\nEndpoints for browsing comic book podcasts and episodes."
+      "description": "\nEndpoints for browsing comics and manga podcasts and episodes."
     },
     {
       "name": "Lists",
-      "description": "\nUser-generated and curated lists of comic content.\n\nLists allow users to organize and share collections of issues, series, characters, creators, teams, or story arcs.\nUsers can save and like lists, and lists can be ranked or unranked.\n\n**Entity Types:** issues, series, characters, creators, story_arcs, teams\n\n**List Types:**\n- `custom` - User-created lists\n- `system` - Platform-curated lists (no owner)\n- `wishlist` - User's default wishlist (cannot be deleted)"
+      "description": "\nUser-generated and curated lists of comics and manga content.\n\nLists allow users to organize and share collections of issues, series, characters, creators, teams, or story arcs.\nUsers can save and like lists, and lists can be ranked or unranked.\n\n**Entity Types:** issues, series, characters, creators, story_arcs, teams\n\n**List Types:**\n- `custom` - User-created lists\n- `system` - Platform-curated lists (no owner)\n- `wishlist` - User's default wishlist (cannot be deleted)"
     },
     {
       "name": "Barcode Lookup",
-      "description": "\nEndpoints for looking up comics by barcode (UPC or ISBN) or by a distributor's\norder code (Lunar or Universal). Used by the mobile app's barcode scanning feature\nand exposed to User API tokens via the `lookup:barcode` ability.\n\nOn the Mobile API the GET lookups sit on the App Clip mode of the first-party\ndoor: a signed-in session gets the full payload, and the App Clip, which has no\naccount, gets the preview payload with its attested clip token (#3044). On the\npublic User API they require the `lookup:barcode` token ability, and carry no\nmarket quote."
+      "description": "\nEndpoints for looking up comics and manga by barcode (UPC or ISBN) or by a distributor's\norder code (Lunar or Universal). Used by the mobile app's barcode scanning feature\nand exposed to User API tokens via the `lookup:barcode` ability.\n\nOn the Mobile API the GET lookups sit on the App Clip mode of the first-party\ndoor: a signed-in session gets the full payload, and the App Clip, which has no\naccount, gets the preview payload with its attested clip token (#3044). On the\npublic User API they require the `lookup:barcode` token ability, and carry no\nmarket quote."
     },
     {
       "name": "Cover Lookup",
@@ -19513,7 +19513,7 @@
       "get": {
         "operationId": "listEvents",
         "summary": "List events.",
-        "description": "Returns comic conventions and store events, paginated. Filter by type, time, place and format, and order with `sort`.",
+        "description": "Returns conventions and store events, paginated. Filter by type, time, place and format, and order with `sort`.",
         "tags": [
           "Events"
         ],
@@ -21816,7 +21816,7 @@
       "get": {
         "operationId": "listAllPodcastsWithOptionalSearch",
         "summary": "List all podcasts with optional search",
-        "description": "Returns a paginated list of comic book podcasts and YouTube channels, plus\nthe languages and categories present in the catalog. Filter with `q`, `type`,\n`language`, or `category`, and order with `sort`.",
+        "description": "Returns a paginated list of comics and manga podcasts and YouTube channels, plus\nthe languages and categories present in the catalog. Filter with `q`, `type`,\n`language`, or `category`, and order with `sort`.",
         "tags": [
           "Podcasts"
         ],
