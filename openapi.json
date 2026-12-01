@@ -15286,6 +15286,29 @@
                               5400
                             ]
                           },
+                          "is_real_person": {
+                            "type": "boolean",
+                            "description": "True for a real person who appears in comics, not a fictional character.",
+                            "examples": [
+                              false
+                            ]
+                          },
+                          "rights_status": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "enum": [
+                              "company_licensed",
+                              "creator_owned",
+                              "public_domain",
+                              null
+                            ],
+                            "description": "Who holds the character's rights when its publisher doesn't: the creator, a licensor, or no one (the public domain). Null when the publisher owns it.",
+                            "examples": [
+                              null
+                            ]
+                          },
                           "publisher_name": {
                             "type": [
                               "string",
@@ -15402,6 +15425,8 @@
                           "image_url",
                           "images",
                           "appearances_count",
+                          "is_real_person",
+                          "rights_status",
                           "name_i18n",
                           "aliases_i18n",
                           "original_locale",
@@ -37074,6 +37099,29 @@
                             "male"
                           ]
                         },
+                        "is_real_person": {
+                          "type": "boolean",
+                          "description": "True for a real person who appears in comics, not a fictional character.",
+                          "examples": [
+                            false
+                          ]
+                        },
+                        "rights_status": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "enum": [
+                            "company_licensed",
+                            "creator_owned",
+                            "public_domain",
+                            null
+                          ],
+                          "description": "Who holds the character's rights when its publisher doesn't: the creator, a licensor, or no one (the public domain). Null when the publisher owns it.",
+                          "examples": [
+                            null
+                          ]
+                        },
                         "birthday": {
                           "type": [
                             "string",
@@ -37386,6 +37434,8 @@
                         "images",
                         "alter_ego",
                         "gender",
+                        "is_real_person",
+                        "rights_status",
                         "birthday",
                         "race",
                         "birth_place",
@@ -40477,6 +40527,29 @@
                               5400
                             ]
                           },
+                          "is_real_person": {
+                            "type": "boolean",
+                            "description": "True for a real person who appears in comics, not a fictional character.",
+                            "examples": [
+                              false
+                            ]
+                          },
+                          "rights_status": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "enum": [
+                              "company_licensed",
+                              "creator_owned",
+                              "public_domain",
+                              null
+                            ],
+                            "description": "Who holds the character's rights when its publisher doesn't: the creator, a licensor, or no one (the public domain). Null when the publisher owns it.",
+                            "examples": [
+                              null
+                            ]
+                          },
                           "publisher_name": {
                             "type": [
                               "string",
@@ -40614,6 +40687,8 @@
                           "image_url",
                           "images",
                           "appearances_count",
+                          "is_real_person",
+                          "rights_status",
                           "name_i18n",
                           "aliases_i18n",
                           "original_locale",
