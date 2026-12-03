@@ -10109,6 +10109,13 @@
                               false
                             ]
                           },
+                          "status": {
+                            "type": "string",
+                            "description": "published or draft; only the owner sees a draft.",
+                            "examples": [
+                              "published"
+                            ]
+                          },
                           "items_count": {
                             "type": "integer",
                             "examples": [
@@ -10224,6 +10231,7 @@
                           "is_smart",
                           "is_ranked",
                           "is_private",
+                          "status",
                           "items_count",
                           "saves_count",
                           "likes_count",
@@ -11237,6 +11245,13 @@
                               false
                             ]
                           },
+                          "status": {
+                            "type": "string",
+                            "description": "published or draft; only the owner sees a draft.",
+                            "examples": [
+                              "published"
+                            ]
+                          },
                           "items_count": {
                             "type": "integer",
                             "examples": [
@@ -11352,6 +11367,7 @@
                           "is_smart",
                           "is_ranked",
                           "is_private",
+                          "status",
                           "items_count",
                           "saves_count",
                           "likes_count",
@@ -11743,6 +11759,13 @@
                               false
                             ]
                           },
+                          "status": {
+                            "type": "string",
+                            "description": "published or draft; only the owner sees a draft.",
+                            "examples": [
+                              "published"
+                            ]
+                          },
                           "items_count": {
                             "type": "integer",
                             "examples": [
@@ -11858,6 +11881,7 @@
                           "is_smart",
                           "is_ranked",
                           "is_private",
+                          "status",
                           "items_count",
                           "saves_count",
                           "likes_count",
@@ -29149,6 +29173,13 @@
                               "https://..."
                             ]
                           },
+                          "is_nsfw": {
+                            "type": "boolean",
+                            "description": "The cover shown is flagged NSFW: a variant's own image by its own flag, one showing the issue's image by the issue's.",
+                            "examples": [
+                              false
+                            ]
+                          },
                           "upc": {
                             "type": [
                               "string",
@@ -29190,6 +29221,7 @@
                           "variant_id",
                           "variant_name",
                           "cover_url",
+                          "is_nsfw",
                           "upc",
                           "lunar_code",
                           "universal_code",
@@ -29331,6 +29363,13 @@
                               "https://..."
                             ]
                           },
+                          "is_nsfw": {
+                            "type": "boolean",
+                            "description": "The issue's own cover is flagged NSFW.",
+                            "examples": [
+                              false
+                            ]
+                          },
                           "variant_name": {
                             "type": "null"
                           },
@@ -29370,6 +29409,13 @@
                                   ],
                                   "examples": [
                                     "https://..."
+                                  ]
+                                },
+                                "is_nsfw": {
+                                  "type": "boolean",
+                                  "description": "The cover shown is flagged NSFW: a variant's own image by its own flag, one showing the issue's image by the issue's.",
+                                  "examples": [
+                                    false
                                   ]
                                 },
                                 "upc": {
@@ -29413,6 +29459,7 @@
                                 "variant_id",
                                 "variant_name",
                                 "cover_url",
+                                "is_nsfw",
                                 "upc",
                                 "lunar_code",
                                 "universal_code",
@@ -29454,6 +29501,7 @@
                           "series_id",
                           "issue_number",
                           "cover_url",
+                          "is_nsfw",
                           "variant_name",
                           "suggested_variant_id",
                           "variants",
@@ -32818,6 +32866,13 @@
                               "https://..."
                             ]
                           },
+                          "is_nsfw": {
+                            "type": "boolean",
+                            "description": "The cover shown is flagged NSFW: a variant's own image by its own flag, one showing the issue's image by the issue's.",
+                            "examples": [
+                              false
+                            ]
+                          },
                           "upc": {
                             "type": [
                               "string",
@@ -32859,6 +32914,7 @@
                           "variant_id",
                           "variant_name",
                           "cover_url",
+                          "is_nsfw",
                           "upc",
                           "lunar_code",
                           "universal_code",
@@ -33000,6 +33056,13 @@
                               "https://..."
                             ]
                           },
+                          "is_nsfw": {
+                            "type": "boolean",
+                            "description": "The issue's own cover is flagged NSFW.",
+                            "examples": [
+                              false
+                            ]
+                          },
                           "variant_name": {
                             "type": "null"
                           },
@@ -33039,6 +33102,13 @@
                                   ],
                                   "examples": [
                                     "https://..."
+                                  ]
+                                },
+                                "is_nsfw": {
+                                  "type": "boolean",
+                                  "description": "The cover shown is flagged NSFW: a variant's own image by its own flag, one showing the issue's image by the issue's.",
+                                  "examples": [
+                                    false
                                   ]
                                 },
                                 "upc": {
@@ -33082,6 +33152,7 @@
                                 "variant_id",
                                 "variant_name",
                                 "cover_url",
+                                "is_nsfw",
                                 "upc",
                                 "lunar_code",
                                 "universal_code",
@@ -33123,6 +33194,7 @@
                           "series_id",
                           "issue_number",
                           "cover_url",
+                          "is_nsfw",
                           "variant_name",
                           "suggested_variant_id",
                           "variants",
