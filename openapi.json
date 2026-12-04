@@ -5521,14 +5521,6 @@
                             ],
                             "description": "Left out for a `read:showcase` token."
                           },
-                          "is_public": {
-                            "type": "boolean",
-                            "description": "Always true.",
-                            "deprecated": true,
-                            "examples": [
-                              true
-                            ]
-                          },
                           "cover_scan_url": {
                             "type": [
                               "string",
@@ -6010,7 +6002,6 @@
                           "status",
                           "for_sale",
                           "for_trade",
-                          "is_public",
                           "cover_scan_url",
                           "cover_scan_url_lg",
                           "cover_scan_uploaded_at",
@@ -6999,14 +6990,6 @@
                           ],
                           "description": "Left out for a `read:showcase` token."
                         },
-                        "is_public": {
-                          "type": "boolean",
-                          "description": "Always true.",
-                          "deprecated": true,
-                          "examples": [
-                            true
-                          ]
-                        },
                         "cover_scan_url": {
                           "type": [
                             "string",
@@ -7433,7 +7416,6 @@
                         "status",
                         "for_sale",
                         "for_trade",
-                        "is_public",
                         "cover_scan_url",
                         "cover_scan_url_lg",
                         "cover_scan_uploaded_at",
@@ -25809,6 +25791,151 @@
                                 }
                               }
                             ]
+                          },
+                          "upc": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "examples": [
+                              "75960620863700211"
+                            ],
+                            "description": "This cover's UPC barcode, with its add-on digits."
+                          },
+                          "isbn": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "examples": [
+                              "9781534399921"
+                            ],
+                            "description": "This edition's ISBN-13."
+                          },
+                          "sku": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "examples": [
+                              "SAGA-1-B"
+                            ],
+                            "description": "The publisher's or distributor's SKU for this cover."
+                          },
+                          "lunar_code": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "examples": [
+                              "0525IM0001"
+                            ],
+                            "description": "Lunar Distribution's order code."
+                          },
+                          "universal_code": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "examples": [
+                              "UC12345"
+                            ],
+                            "description": "Universal Distribution's order code."
+                          },
+                          "diamond_code": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "examples": [
+                              "MAY250001"
+                            ],
+                            "description": "Diamond Comic Distributors' order code."
+                          },
+                          "printing": {
+                            "type": [
+                              "integer",
+                              "null"
+                            ],
+                            "description": "Which printing this edition is (2 for a second printing). Null when no source states it.",
+                            "examples": [
+                              2
+                            ]
+                          },
+                          "comic_events": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "id": {
+                                  "type": "integer",
+                                  "examples": [
+                                    7
+                                  ]
+                                },
+                                "name": {
+                                  "type": "string",
+                                  "examples": [
+                                    "San Diego Comic-Con"
+                                  ]
+                                },
+                                "slug": {
+                                  "type": [
+                                    "string",
+                                    "null"
+                                  ],
+                                  "examples": [
+                                    "sdcc"
+                                  ]
+                                },
+                                "type": {
+                                  "type": [
+                                    "string",
+                                    "null"
+                                  ],
+                                  "description": "exclusive, featured, debut, signing_edition, limited_edition, promotion or other.",
+                                  "examples": [
+                                    "exclusive"
+                                  ]
+                                },
+                                "label": {
+                                  "type": "string",
+                                  "description": "The convention and the type in English.",
+                                  "examples": [
+                                    "San Diego Comic-Con exclusive"
+                                  ]
+                                },
+                                "print_run": {
+                                  "type": [
+                                    "integer",
+                                    "null"
+                                  ],
+                                  "description": "This cover's print run.",
+                                  "examples": [
+                                    500
+                                  ]
+                                },
+                                "notes": {
+                                  "type": [
+                                    "string",
+                                    "null"
+                                  ],
+                                  "examples": [
+                                    "Limited to 500 copies"
+                                  ]
+                                }
+                              },
+                              "required": [
+                                "id",
+                                "name",
+                                "slug",
+                                "type",
+                                "label",
+                                "print_run",
+                                "notes"
+                              ]
+                            },
+                            "description": "The conventions this cover was made for, such as a convention exclusive."
                           }
                         },
                         "required": [
@@ -25828,7 +25955,15 @@
                           "cover_letter",
                           "is_nsfw",
                           "creators",
-                          "variant_name_i18n"
+                          "variant_name_i18n",
+                          "upc",
+                          "isbn",
+                          "sku",
+                          "lunar_code",
+                          "universal_code",
+                          "diamond_code",
+                          "printing",
+                          "comic_events"
                         ]
                       }
                     }
@@ -27397,6 +27532,710 @@
                             ]
                           }
                         },
+                        "collects": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "integer",
+                                "examples": [
+                                  5432
+                                ]
+                              },
+                              "slug": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "examples": [
+                                  "amazing-spider-man-1"
+                                ]
+                              },
+                              "series_id": {
+                                "type": [
+                                  "integer",
+                                  "null"
+                                ],
+                                "examples": [
+                                  123
+                                ]
+                              },
+                              "issue_number": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "examples": [
+                                  "1"
+                                ]
+                              },
+                              "name": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "examples": [
+                                  "The Chameleon Strikes!"
+                                ]
+                              },
+                              "cover_date": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "examples": [
+                                  "2018-09-01"
+                                ]
+                              },
+                              "release_date": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "examples": [
+                                  "2018-07-11"
+                                ]
+                              },
+                              "foc_date": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "examples": [
+                                  "2018-06-18"
+                                ]
+                              },
+                              "is_unreleased": {
+                                "type": "boolean"
+                              },
+                              "cover_url": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "examples": [
+                                  "https://...-cover_lg.webp"
+                                ]
+                              },
+                              "images": {
+                                "type": [
+                                  "object",
+                                  "null"
+                                ],
+                                "properties": {
+                                  "thumb": {
+                                    "type": "string",
+                                    "examples": [
+                                      "https://...-thumb.webp"
+                                    ]
+                                  },
+                                  "cover_sm": {
+                                    "type": "string",
+                                    "examples": [
+                                      "https://...-cover_sm.webp"
+                                    ]
+                                  },
+                                  "cover_md": {
+                                    "type": "string",
+                                    "examples": [
+                                      "https://...-cover_md.webp"
+                                    ]
+                                  },
+                                  "cover_lg": {
+                                    "type": "string",
+                                    "examples": [
+                                      "https://...-cover_lg.webp"
+                                    ]
+                                  }
+                                }
+                              },
+                              "is_reprint": {
+                                "type": "boolean"
+                              },
+                              "content_rating_label": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "examples": [
+                                  "Teen"
+                                ]
+                              },
+                              "min_age": {
+                                "type": [
+                                  "integer",
+                                  "null"
+                                ],
+                                "examples": [
+                                  13
+                                ]
+                              },
+                              "is_nsfw": {
+                                "type": "boolean"
+                              },
+                              "average_rating": {
+                                "type": [
+                                  "number",
+                                  "null"
+                                ],
+                                "examples": [
+                                  4.5
+                                ]
+                              },
+                              "name_i18n": {
+                                "type": "object",
+                                "additionalProperties": {
+                                  "type": "object",
+                                  "properties": {
+                                    "value": {
+                                      "type": "string"
+                                    },
+                                    "source": {
+                                      "type": "string"
+                                    },
+                                    "reading": {
+                                      "type": "string"
+                                    },
+                                    "sort": {
+                                      "type": "string"
+                                    }
+                                  },
+                                  "required": [
+                                    "value",
+                                    "source"
+                                  ]
+                                },
+                                "description": "One name per language, keyed by BCP 47 tag.",
+                                "examples": [
+                                  {
+                                    "ja": {
+                                      "value": "講談社",
+                                      "reading": "こうだんしゃ",
+                                      "source": "madb"
+                                    }
+                                  }
+                                ]
+                              },
+                              "series": {
+                                "type": [
+                                  "object",
+                                  "null"
+                                ],
+                                "properties": {
+                                  "id": {
+                                    "type": "integer",
+                                    "examples": [
+                                      123
+                                    ]
+                                  },
+                                  "name": {
+                                    "type": [
+                                      "string",
+                                      "null"
+                                    ],
+                                    "examples": [
+                                      "The Amazing Spider-Man"
+                                    ]
+                                  },
+                                  "slug": {
+                                    "type": [
+                                      "string",
+                                      "null"
+                                    ],
+                                    "examples": [
+                                      "the-amazing-spider-man-2018"
+                                    ]
+                                  },
+                                  "start_year": {
+                                    "type": [
+                                      "integer",
+                                      "null"
+                                    ],
+                                    "examples": [
+                                      2018
+                                    ]
+                                  },
+                                  "end_year": {
+                                    "type": [
+                                      "integer",
+                                      "null"
+                                    ],
+                                    "examples": [
+                                      2022
+                                    ]
+                                  },
+                                  "volume_number": {
+                                    "type": [
+                                      "integer",
+                                      "null"
+                                    ],
+                                    "examples": [
+                                      5
+                                    ]
+                                  },
+                                  "publication_type": {
+                                    "type": [
+                                      "string",
+                                      "null"
+                                    ],
+                                    "examples": [
+                                      "regular_series"
+                                    ]
+                                  },
+                                  "format": {
+                                    "type": [
+                                      "string",
+                                      "null"
+                                    ],
+                                    "examples": [
+                                      "Standard"
+                                    ]
+                                  },
+                                  "cached_issues_count": {
+                                    "type": [
+                                      "integer",
+                                      "null"
+                                    ],
+                                    "examples": [
+                                      93
+                                    ]
+                                  },
+                                  "cover_url": {
+                                    "type": [
+                                      "string",
+                                      "null"
+                                    ],
+                                    "examples": [
+                                      "https://...-cover_lg.webp"
+                                    ]
+                                  },
+                                  "images": {
+                                    "type": [
+                                      "object",
+                                      "null"
+                                    ],
+                                    "properties": {
+                                      "cover_sm": {
+                                        "type": "string",
+                                        "examples": [
+                                          "https://...-cover_sm.webp"
+                                        ]
+                                      },
+                                      "cover_md": {
+                                        "type": "string",
+                                        "examples": [
+                                          "https://...-cover_md.webp"
+                                        ]
+                                      },
+                                      "cover_lg": {
+                                        "type": "string",
+                                        "examples": [
+                                          "https://...-cover_lg.webp"
+                                        ]
+                                      }
+                                    }
+                                  },
+                                  "publisher_name": {
+                                    "type": [
+                                      "string",
+                                      "null"
+                                    ],
+                                    "examples": [
+                                      "Marvel"
+                                    ]
+                                  }
+                                },
+                                "required": [
+                                  "id",
+                                  "name",
+                                  "slug",
+                                  "start_year",
+                                  "end_year",
+                                  "volume_number",
+                                  "publication_type",
+                                  "format",
+                                  "cached_issues_count",
+                                  "cover_url",
+                                  "images",
+                                  "publisher_name"
+                                ]
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "slug",
+                              "series_id",
+                              "issue_number",
+                              "name",
+                              "cover_date",
+                              "release_date",
+                              "foc_date",
+                              "is_unreleased",
+                              "cover_url",
+                              "images",
+                              "is_reprint",
+                              "content_rating_label",
+                              "min_age",
+                              "is_nsfw",
+                              "average_rating",
+                              "name_i18n"
+                            ]
+                          },
+                          "description": "The issues this one collects, for a trade paperback, hardcover or omnibus: in the order the edition prints them, each with its series. At most 500. Empty for an issue that collects none."
+                        },
+                        "collected_in": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "integer",
+                                "examples": [
+                                  5432
+                                ]
+                              },
+                              "slug": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "examples": [
+                                  "amazing-spider-man-1"
+                                ]
+                              },
+                              "series_id": {
+                                "type": [
+                                  "integer",
+                                  "null"
+                                ],
+                                "examples": [
+                                  123
+                                ]
+                              },
+                              "issue_number": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "examples": [
+                                  "1"
+                                ]
+                              },
+                              "name": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "examples": [
+                                  "The Chameleon Strikes!"
+                                ]
+                              },
+                              "cover_date": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "examples": [
+                                  "2018-09-01"
+                                ]
+                              },
+                              "release_date": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "examples": [
+                                  "2018-07-11"
+                                ]
+                              },
+                              "foc_date": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "examples": [
+                                  "2018-06-18"
+                                ]
+                              },
+                              "is_unreleased": {
+                                "type": "boolean"
+                              },
+                              "cover_url": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "examples": [
+                                  "https://...-cover_lg.webp"
+                                ]
+                              },
+                              "images": {
+                                "type": [
+                                  "object",
+                                  "null"
+                                ],
+                                "properties": {
+                                  "thumb": {
+                                    "type": "string",
+                                    "examples": [
+                                      "https://...-thumb.webp"
+                                    ]
+                                  },
+                                  "cover_sm": {
+                                    "type": "string",
+                                    "examples": [
+                                      "https://...-cover_sm.webp"
+                                    ]
+                                  },
+                                  "cover_md": {
+                                    "type": "string",
+                                    "examples": [
+                                      "https://...-cover_md.webp"
+                                    ]
+                                  },
+                                  "cover_lg": {
+                                    "type": "string",
+                                    "examples": [
+                                      "https://...-cover_lg.webp"
+                                    ]
+                                  }
+                                }
+                              },
+                              "is_reprint": {
+                                "type": "boolean"
+                              },
+                              "content_rating_label": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "examples": [
+                                  "Teen"
+                                ]
+                              },
+                              "min_age": {
+                                "type": [
+                                  "integer",
+                                  "null"
+                                ],
+                                "examples": [
+                                  13
+                                ]
+                              },
+                              "is_nsfw": {
+                                "type": "boolean"
+                              },
+                              "average_rating": {
+                                "type": [
+                                  "number",
+                                  "null"
+                                ],
+                                "examples": [
+                                  4.5
+                                ]
+                              },
+                              "name_i18n": {
+                                "type": "object",
+                                "additionalProperties": {
+                                  "type": "object",
+                                  "properties": {
+                                    "value": {
+                                      "type": "string"
+                                    },
+                                    "source": {
+                                      "type": "string"
+                                    },
+                                    "reading": {
+                                      "type": "string"
+                                    },
+                                    "sort": {
+                                      "type": "string"
+                                    }
+                                  },
+                                  "required": [
+                                    "value",
+                                    "source"
+                                  ]
+                                },
+                                "description": "One name per language, keyed by BCP 47 tag.",
+                                "examples": [
+                                  {
+                                    "ja": {
+                                      "value": "講談社",
+                                      "reading": "こうだんしゃ",
+                                      "source": "madb"
+                                    }
+                                  }
+                                ]
+                              },
+                              "series": {
+                                "type": [
+                                  "object",
+                                  "null"
+                                ],
+                                "properties": {
+                                  "id": {
+                                    "type": "integer",
+                                    "examples": [
+                                      123
+                                    ]
+                                  },
+                                  "name": {
+                                    "type": [
+                                      "string",
+                                      "null"
+                                    ],
+                                    "examples": [
+                                      "The Amazing Spider-Man"
+                                    ]
+                                  },
+                                  "slug": {
+                                    "type": [
+                                      "string",
+                                      "null"
+                                    ],
+                                    "examples": [
+                                      "the-amazing-spider-man-2018"
+                                    ]
+                                  },
+                                  "start_year": {
+                                    "type": [
+                                      "integer",
+                                      "null"
+                                    ],
+                                    "examples": [
+                                      2018
+                                    ]
+                                  },
+                                  "end_year": {
+                                    "type": [
+                                      "integer",
+                                      "null"
+                                    ],
+                                    "examples": [
+                                      2022
+                                    ]
+                                  },
+                                  "volume_number": {
+                                    "type": [
+                                      "integer",
+                                      "null"
+                                    ],
+                                    "examples": [
+                                      5
+                                    ]
+                                  },
+                                  "publication_type": {
+                                    "type": [
+                                      "string",
+                                      "null"
+                                    ],
+                                    "examples": [
+                                      "regular_series"
+                                    ]
+                                  },
+                                  "format": {
+                                    "type": [
+                                      "string",
+                                      "null"
+                                    ],
+                                    "examples": [
+                                      "Standard"
+                                    ]
+                                  },
+                                  "cached_issues_count": {
+                                    "type": [
+                                      "integer",
+                                      "null"
+                                    ],
+                                    "examples": [
+                                      93
+                                    ]
+                                  },
+                                  "cover_url": {
+                                    "type": [
+                                      "string",
+                                      "null"
+                                    ],
+                                    "examples": [
+                                      "https://...-cover_lg.webp"
+                                    ]
+                                  },
+                                  "images": {
+                                    "type": [
+                                      "object",
+                                      "null"
+                                    ],
+                                    "properties": {
+                                      "cover_sm": {
+                                        "type": "string",
+                                        "examples": [
+                                          "https://...-cover_sm.webp"
+                                        ]
+                                      },
+                                      "cover_md": {
+                                        "type": "string",
+                                        "examples": [
+                                          "https://...-cover_md.webp"
+                                        ]
+                                      },
+                                      "cover_lg": {
+                                        "type": "string",
+                                        "examples": [
+                                          "https://...-cover_lg.webp"
+                                        ]
+                                      }
+                                    }
+                                  },
+                                  "publisher_name": {
+                                    "type": [
+                                      "string",
+                                      "null"
+                                    ],
+                                    "examples": [
+                                      "Marvel"
+                                    ]
+                                  }
+                                },
+                                "required": [
+                                  "id",
+                                  "name",
+                                  "slug",
+                                  "start_year",
+                                  "end_year",
+                                  "volume_number",
+                                  "publication_type",
+                                  "format",
+                                  "cached_issues_count",
+                                  "cover_url",
+                                  "images",
+                                  "publisher_name"
+                                ]
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "slug",
+                              "series_id",
+                              "issue_number",
+                              "name",
+                              "cover_date",
+                              "release_date",
+                              "foc_date",
+                              "is_unreleased",
+                              "cover_url",
+                              "images",
+                              "is_reprint",
+                              "content_rating_label",
+                              "min_age",
+                              "is_nsfw",
+                              "average_rating",
+                              "name_i18n"
+                            ]
+                          },
+                          "description": "The collected editions that reprint this issue, oldest release first, each with its series. At most 500."
+                        },
                         "name_i18n": {
                           "type": "object",
                           "additionalProperties": {
@@ -27478,6 +28317,8 @@
                         "comic_events",
                         "key_issue_reasons",
                         "availabilities",
+                        "collects",
+                        "collected_in",
                         "name_i18n"
                       ]
                     }
@@ -43128,6 +43969,151 @@
                           },
                           "description": "The comic shops a retailer exclusive was made for, in display order. On the variants list and the variant page."
                         },
+                        "upc": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "examples": [
+                            "75960620863700211"
+                          ],
+                          "description": "This cover's UPC barcode, with its add-on digits."
+                        },
+                        "isbn": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "examples": [
+                            "9781534399921"
+                          ],
+                          "description": "This edition's ISBN-13."
+                        },
+                        "sku": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "examples": [
+                            "SAGA-1-B"
+                          ],
+                          "description": "The publisher's or distributor's SKU for this cover."
+                        },
+                        "lunar_code": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "examples": [
+                            "0525IM0001"
+                          ],
+                          "description": "Lunar Distribution's order code."
+                        },
+                        "universal_code": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "examples": [
+                            "UC12345"
+                          ],
+                          "description": "Universal Distribution's order code."
+                        },
+                        "diamond_code": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "examples": [
+                            "MAY250001"
+                          ],
+                          "description": "Diamond Comic Distributors' order code."
+                        },
+                        "printing": {
+                          "type": [
+                            "integer",
+                            "null"
+                          ],
+                          "description": "Which printing this edition is (2 for a second printing). Null when no source states it.",
+                          "examples": [
+                            2
+                          ]
+                        },
+                        "comic_events": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "integer",
+                                "examples": [
+                                  7
+                                ]
+                              },
+                              "name": {
+                                "type": "string",
+                                "examples": [
+                                  "San Diego Comic-Con"
+                                ]
+                              },
+                              "slug": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "examples": [
+                                  "sdcc"
+                                ]
+                              },
+                              "type": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "description": "exclusive, featured, debut, signing_edition, limited_edition, promotion or other.",
+                                "examples": [
+                                  "exclusive"
+                                ]
+                              },
+                              "label": {
+                                "type": "string",
+                                "description": "The convention and the type in English.",
+                                "examples": [
+                                  "San Diego Comic-Con exclusive"
+                                ]
+                              },
+                              "print_run": {
+                                "type": [
+                                  "integer",
+                                  "null"
+                                ],
+                                "description": "This cover's print run.",
+                                "examples": [
+                                  500
+                                ]
+                              },
+                              "notes": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "examples": [
+                                  "Limited to 500 copies"
+                                ]
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "name",
+                              "slug",
+                              "type",
+                              "label",
+                              "print_run",
+                              "notes"
+                            ]
+                          },
+                          "description": "The conventions this cover was made for, such as a convention exclusive."
+                        },
                         "creators": {
                           "type": "array",
                           "items": {
@@ -43236,6 +44222,14 @@
                         "release_date",
                         "print_run",
                         "cover_letter",
+                        "upc",
+                        "isbn",
+                        "sku",
+                        "lunar_code",
+                        "universal_code",
+                        "diamond_code",
+                        "printing",
+                        "comic_events",
                         "creators",
                         "variant_name_i18n"
                       ]
@@ -51931,7 +52925,7 @@
             }
           },
           "429": {
-            "description": "Rate limit exceeded. This endpoint allows 300/hour (free) or 1,000/hour (PRO). Wait for the number of seconds in the `Retry-After` header before retrying.",
+            "description": "Rate limit exceeded. Market reads count against the organization's read allowance: 10,000/hour and 100,000/day on Developers Business, 100,000/hour and 1,000,000/day on Developers Scale. Wait for the number of seconds in the `Retry-After` header before retrying.",
             "headers": {
               "Retry-After": {
                 "description": "Seconds to wait before retrying.",
@@ -52409,7 +53403,7 @@
             }
           },
           "429": {
-            "description": "Rate limit exceeded. This endpoint allows 300/hour (free) or 1,000/hour (PRO). Wait for the number of seconds in the `Retry-After` header before retrying.",
+            "description": "Rate limit exceeded. Market reads count against the organization's read allowance: 10,000/hour and 100,000/day on Developers Business, 100,000/hour and 1,000,000/day on Developers Scale. Wait for the number of seconds in the `Retry-After` header before retrying.",
             "headers": {
               "Retry-After": {
                 "description": "Seconds to wait before retrying.",
@@ -54900,14 +55894,6 @@
                     "examples": [
                       false
                     ]
-                  },
-                  "is_public": {
-                    "type": "boolean",
-                    "description": "Always true; ignored on input.",
-                    "deprecated": true,
-                    "examples": [
-                      true
-                    ]
                   }
                 }
               }
@@ -55539,14 +56525,6 @@
                           ],
                           "description": "Left out for a `read:showcase` token."
                         },
-                        "is_public": {
-                          "type": "boolean",
-                          "description": "Always true.",
-                          "deprecated": true,
-                          "examples": [
-                            true
-                          ]
-                        },
                         "cover_scan_url": {
                           "type": [
                             "string",
@@ -55953,7 +56931,6 @@
                         "status",
                         "for_sale",
                         "for_trade",
-                        "is_public",
                         "cover_scan_url",
                         "cover_scan_url_lg",
                         "cover_scan_uploaded_at",
@@ -56686,14 +57663,6 @@
                       false
                     ]
                   },
-                  "is_public": {
-                    "type": "boolean",
-                    "description": "Always true; ignored on input.",
-                    "deprecated": true,
-                    "examples": [
-                      true
-                    ]
-                  },
                   "is_read": {
                     "type": "boolean",
                     "description": "Whether the issue has been read.",
@@ -57348,14 +58317,6 @@
                           ],
                           "description": "Left out for a `read:showcase` token."
                         },
-                        "is_public": {
-                          "type": "boolean",
-                          "description": "Always true.",
-                          "deprecated": true,
-                          "examples": [
-                            true
-                          ]
-                        },
                         "cover_scan_url": {
                           "type": [
                             "string",
@@ -57762,7 +58723,6 @@
                         "status",
                         "for_sale",
                         "for_trade",
-                        "is_public",
                         "cover_scan_url",
                         "cover_scan_url_lg",
                         "cover_scan_uploaded_at",
@@ -58931,14 +59891,6 @@
                           ],
                           "description": "Left out for a `read:showcase` token."
                         },
-                        "is_public": {
-                          "type": "boolean",
-                          "description": "Always true.",
-                          "deprecated": true,
-                          "examples": [
-                            true
-                          ]
-                        },
                         "cover_scan_url": {
                           "type": [
                             "string",
@@ -59345,7 +60297,6 @@
                         "status",
                         "for_sale",
                         "for_trade",
-                        "is_public",
                         "cover_scan_url",
                         "cover_scan_url_lg",
                         "cover_scan_uploaded_at",
@@ -60223,14 +61174,6 @@
                           ],
                           "description": "Left out for a `read:showcase` token."
                         },
-                        "is_public": {
-                          "type": "boolean",
-                          "description": "Always true.",
-                          "deprecated": true,
-                          "examples": [
-                            true
-                          ]
-                        },
                         "cover_scan_url": {
                           "type": [
                             "string",
@@ -60637,7 +61580,6 @@
                         "status",
                         "for_sale",
                         "for_trade",
-                        "is_public",
                         "cover_scan_url",
                         "cover_scan_url_lg",
                         "cover_scan_uploaded_at",
