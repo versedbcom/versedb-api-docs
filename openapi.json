@@ -10459,7 +10459,7 @@
                       "string",
                       "null"
                     ],
-                    "description": "An optional description (up to 2000 characters).",
+                    "description": "An optional description (up to 1000 characters).",
                     "examples": [
                       "My favorite Batman story arcs ranked by quality."
                     ]
@@ -13195,7 +13195,7 @@
                       "string",
                       "null"
                     ],
-                    "description": "The description (up to 2000 characters).",
+                    "description": "The description (up to 1000 characters).",
                     "examples": [
                       "Updated description"
                     ]
