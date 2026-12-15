@@ -18531,10 +18531,10 @@
               "examples": [
                 "ended"
               ],
-              "description": "Filter by status (active, ended, upcoming, cancelled)."
+              "description": "Filter by status (active, ended, upcoming, cancelled). Separate several with commas (active,upcoming) to match any of them."
             },
             "required": false,
-            "description": "Filter by status (active, ended, upcoming, cancelled).",
+            "description": "Filter by status (active, ended, upcoming, cancelled). Separate several with commas (active,upcoming) to match any of them.",
             "name": "status",
             "in": "query"
           },
@@ -18544,10 +18544,10 @@
               "examples": [
                 "crossover_event"
               ],
-              "description": "Filter by type (main_story, side_story, tie_in_arc, mini_series_arc, crossover_event, prelude, epilogue, other)."
+              "description": "Filter by type (main_story, side_story, tie_in_arc, mini_series_arc, crossover_event, prelude, epilogue, other). Separate several with commas (main_story,crossover_event) to match any of them."
             },
             "required": false,
-            "description": "Filter by type (main_story, side_story, tie_in_arc, mini_series_arc, crossover_event, prelude, epilogue, other).",
+            "description": "Filter by type (main_story, side_story, tie_in_arc, mini_series_arc, crossover_event, prelude, epilogue, other). Separate several with commas (main_story,crossover_event) to match any of them.",
             "name": "type",
             "in": "query"
           },
@@ -19087,10 +19087,10 @@
               "examples": [
                 "active"
               ],
-              "description": "Filter by status: active (never disbanded) or disbanded."
+              "description": "Filter by status: active (never disbanded) or disbanded. Separate both with a comma (active,disbanded) to match either."
             },
             "required": false,
-            "description": "Filter by status: active (never disbanded) or disbanded.",
+            "description": "Filter by status: active (never disbanded) or disbanded. Separate both with a comma (active,disbanded) to match either.",
             "name": "status",
             "in": "query"
           },
@@ -19593,10 +19593,10 @@
               "examples": [
                 "convention"
               ],
-              "description": "Filter by type (convention or store_event)."
+              "description": "Filter by type (convention or store_event). Separate several with commas (convention,store_event) to match any."
             },
             "required": false,
-            "description": "Filter by type (convention or store_event).",
+            "description": "Filter by type (convention or store_event). Separate several with commas (convention,store_event) to match any.",
             "name": "type",
             "in": "query"
           },
@@ -19697,10 +19697,10 @@
               "examples": [
                 "2026-07"
               ],
-              "description": "Only events starting in this month, as YYYY-MM."
+              "description": "Only events starting in this month, as YYYY-MM. Separate several with commas (2026-07,2026-08) to match any."
             },
             "required": false,
-            "description": "Only events starting in this month, as YYYY-MM.",
+            "description": "Only events starting in this month, as YYYY-MM. Separate several with commas (2026-07,2026-08) to match any.",
             "name": "month",
             "in": "query"
           },
@@ -21896,10 +21896,10 @@
               "examples": [
                 "youtube"
               ],
-              "description": "Filter by type (podcast or youtube)."
+              "description": "Filter by type (podcast or youtube). Separate several with commas (podcast,youtube) to match any of them."
             },
             "required": false,
-            "description": "Filter by type (podcast or youtube).",
+            "description": "Filter by type (podcast or youtube). Separate several with commas (podcast,youtube) to match any of them.",
             "name": "type",
             "in": "query"
           },
@@ -21909,10 +21909,10 @@
               "examples": [
                 "en"
               ],
-              "description": "Filter by language code (e.g., en, ja, fr)."
+              "description": "Filter by language code (e.g., en, ja, fr). Separate several with commas (en,ja) to match any of them."
             },
             "required": false,
-            "description": "Filter by language code (e.g., en, ja, fr).",
+            "description": "Filter by language code (e.g., en, ja, fr). Separate several with commas (en,ja) to match any of them.",
             "name": "language",
             "in": "query"
           },
@@ -24297,10 +24297,10 @@
               "examples": [
                 "1990s"
               ],
-              "description": "Filter by the decade the series began, written as a four-digit year ending in s. Accepts 1900s through the current decade."
+              "description": "Filter by the decade the series began, written as a four-digit year ending in s. Separate several with commas (1990s,2000s) to match any of them. Accepts 1900s through the current decade."
             },
             "required": false,
-            "description": "Filter by the decade the series began, written as a four-digit year ending in s. Accepts 1900s through the current decade.",
+            "description": "Filter by the decade the series began, written as a four-digit year ending in s. Separate several with commas (1990s,2000s) to match any of them. Accepts 1900s through the current decade.",
             "name": "decade",
             "in": "query"
           },
@@ -44571,10 +44571,10 @@
               "examples": [
                 "manga"
               ],
-              "description": "Filter by primary medium (comic, manga, manhwa, manhua, bande_dessinee, magazine)."
+              "description": "Filter by primary medium (comic, manga, manhwa, manhua, bande_dessinee, magazine). Separate several with commas (manga,manhwa) to match any of them."
             },
             "required": false,
-            "description": "Filter by primary medium (comic, manga, manhwa, manhua, bande_dessinee, magazine).",
+            "description": "Filter by primary medium (comic, manga, manhwa, manhua, bande_dessinee, magazine). Separate several with commas (manga,manhwa) to match any of them.",
             "name": "medium",
             "in": "query"
           },
