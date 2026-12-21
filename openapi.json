@@ -14597,8 +14597,10 @@
                               "string",
                               "null"
                             ],
+                            "deprecated": true,
+                            "description": "Always null for compatibility with v1 clients.",
                             "examples": [
-                              "First appearance of a character."
+                              null
                             ]
                           }
                         },
@@ -44439,8 +44441,10 @@
                               "string",
                               "null"
                             ],
+                            "deprecated": true,
+                            "description": "Always null for compatibility with v1 clients.",
                             "examples": [
-                              "First appearance of a character."
+                              null
                             ]
                           },
                           "notes": {
@@ -46247,8 +46251,10 @@
                               "string",
                               "null"
                             ],
+                            "deprecated": true,
+                            "description": "Always null for compatibility with v1 clients.",
                             "examples": [
-                              "An American comic book writer."
+                              null
                             ]
                           },
                           "gender": {
@@ -46326,8 +46332,10 @@
                               "string",
                               "null"
                             ],
+                            "deprecated": true,
+                            "description": "Always null for compatibility with v1 clients.",
                             "examples": [
-                              "2024-01-15T10:30:00.000000Z"
+                              null
                             ]
                           },
                           "aliases": {
@@ -46362,8 +46370,10 @@
                               "integer",
                               "null"
                             ],
+                            "deprecated": true,
+                            "description": "Always null for compatibility with v1 clients.",
                             "examples": [
-                              12
+                              null
                             ]
                           },
                           "last_edited_at": {
@@ -46893,8 +46903,10 @@
                               "string",
                               "null"
                             ],
+                            "deprecated": true,
+                            "description": "Always null for compatibility with v1 clients.",
                             "examples": [
-                              "Bitten by a radioactive spider."
+                              null
                             ]
                           },
                           "alter_ego": {
@@ -47040,8 +47052,10 @@
                               "string",
                               "null"
                             ],
+                            "deprecated": true,
+                            "description": "Always null for compatibility with v1 clients.",
                             "examples": [
-                              "2024-01-15T10:30:00.000000Z"
+                              null
                             ]
                           },
                           "last_edited_by": {
@@ -47049,8 +47063,10 @@
                               "integer",
                               "null"
                             ],
+                            "deprecated": true,
+                            "description": "Always null for compatibility with v1 clients.",
                             "examples": [
-                              12
+                              null
                             ]
                           },
                           "last_edited_at": {
@@ -50974,8 +50990,10 @@
                               "string",
                               "null"
                             ],
+                            "deprecated": true,
+                            "description": "Always null for compatibility with v1 clients.",
                             "examples": [
-                              "An American comic book writer."
+                              null
                             ]
                           },
                           "gender": {
@@ -51053,8 +51071,10 @@
                               "string",
                               "null"
                             ],
+                            "deprecated": true,
+                            "description": "Always null for compatibility with v1 clients.",
                             "examples": [
-                              "2024-01-15T10:30:00.000000Z"
+                              null
                             ]
                           },
                           "aliases": {
@@ -51089,8 +51109,10 @@
                               "integer",
                               "null"
                             ],
+                            "deprecated": true,
+                            "description": "Always null for compatibility with v1 clients.",
                             "examples": [
-                              12
+                              null
                             ]
                           },
                           "last_edited_at": {
@@ -51620,8 +51642,10 @@
                               "string",
                               "null"
                             ],
+                            "deprecated": true,
+                            "description": "Always null for compatibility with v1 clients.",
                             "examples": [
-                              "Bitten by a radioactive spider."
+                              null
                             ]
                           },
                           "alter_ego": {
@@ -51767,8 +51791,10 @@
                               "string",
                               "null"
                             ],
+                            "deprecated": true,
+                            "description": "Always null for compatibility with v1 clients.",
                             "examples": [
-                              "2024-01-15T10:30:00.000000Z"
+                              null
                             ]
                           },
                           "last_edited_by": {
@@ -51776,8 +51802,10 @@
                               "integer",
                               "null"
                             ],
+                            "deprecated": true,
+                            "description": "Always null for compatibility with v1 clients.",
                             "examples": [
-                              12
+                              null
                             ]
                           },
                           "last_edited_at": {
@@ -53051,7 +53079,7 @@
                         },
                         "market_enabled": {
                           "type": "boolean",
-                          "description": "Whether the variant's issue has market data. When false, `values` is null and `prices_by_grade` is empty.",
+                          "description": "Whether the variant's issue has market data. When false, its sale figures are null and its prices by grade are empty.",
                           "examples": [
                             true
                           ]
