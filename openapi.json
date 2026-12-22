@@ -4735,6 +4735,19 @@
           },
           {
             "schema": {
+              "type": "string",
+              "examples": [
+                "print"
+              ],
+              "description": "Filter to print or digital copies. One of: print, digital. A copy with no stored format is print."
+            },
+            "required": false,
+            "description": "Filter to print or digital copies. One of: print, digital. A copy with no stored format is print.",
+            "name": "copy_type",
+            "in": "query"
+          },
+          {
+            "schema": {
               "type": "boolean",
               "examples": [
                 true
@@ -6218,7 +6231,7 @@
       "get": {
         "operationId": "checkIssueInCollection",
         "summary": "Check issue in collection.",
-        "description": "Checks if an issue (optionally a specific variant) is in the user's collection: the copies still held (sold ones\nleft out), oldest first, and the first of them in full.\n\nNeeds `read:user`.",
+        "description": "Checks if an issue (optionally a specific variant) is in the user's collection: the copies still held (sold ones\nleft out), print and digital, oldest first, and the first print copy in full (the first digital one with no print copy).\n\nNeeds `read:user`.",
         "tags": [
           "User"
         ],
@@ -6292,7 +6305,12 @@
                   "type": "object",
                   "properties": {
                     "in_collection": {
-                      "type": "boolean"
+                      "type": "boolean",
+                      "description": "Whether the user holds a print copy. A copy with no format is print."
+                    },
+                    "in_digital_collection": {
+                      "type": "boolean",
+                      "description": "Whether the user holds a digital copy."
                     },
                     "is_unreleased": {
                       "type": "boolean",
@@ -6302,7 +6320,15 @@
                       "type": "integer",
                       "examples": [
                         1
-                      ]
+                      ],
+                      "description": "The number of print copies."
+                    },
+                    "digital_copies_count": {
+                      "type": "integer",
+                      "examples": [
+                        0
+                      ],
+                      "description": "The number of digital copies."
                     },
                     "copies": {
                       "type": "array",
@@ -7428,8 +7454,10 @@
                   },
                   "required": [
                     "in_collection",
+                    "in_digital_collection",
                     "is_unreleased",
                     "copies_count",
+                    "digital_copies_count",
                     "copies",
                     "data"
                   ]
@@ -57324,7 +57352,7 @@
       "patch": {
         "operationId": "updateCollectionItem",
         "summary": "Update collection item.",
-        "description": "Updates one of the user's copies of the issue: the copy `collection_item_id` names (query or body), else the oldest copy (of the query's `variant_id` cover when one is sent). Only the fields sent change; `tags` replaces the copy's tags. `is_read`, `read_at` and `read_undated` set the issue's read status too: `is_read` with no `read_at` marks it read with no date (an existing read keeps its date).",
+        "description": "Updates one of the user's copies of the issue: the copy `collection_item_id` names (query or body), else the oldest print copy (of the query's `variant_id` cover when one is sent), else the oldest digital one. Only the fields sent change; `tags` replaces the copy's tags. `is_read`, `read_at` and `read_undated` set the issue's read status too: `is_read` with no `read_at` marks it read with no date (an existing read keeps its date).",
         "tags": [
           "User"
         ],
@@ -58997,7 +59025,7 @@
       "delete": {
         "operationId": "removeIssueFromCollection",
         "summary": "Remove issue from collection.",
-        "description": "Removes one of the user's copies of the issue: the copy `collection_item_id` names, else the oldest copy (of `variant_id`'s cover when one is sent). Each may come in the query or the body.",
+        "description": "Removes one of the user's copies of the issue: the copy `collection_item_id` names, else the oldest print copy (of `variant_id`'s cover when one is sent). A digital copy is removed only by its `collection_item_id`: with no print copy and no id the answer is the 404. Each may come in the query or the body.",
         "tags": [
           "User"
         ],
