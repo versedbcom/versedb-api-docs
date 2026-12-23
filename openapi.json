@@ -26537,6 +26537,12 @@
                                 "The Amazing Spider-Man"
                               ]
                             },
+                            "display_name": {
+                              "type": "string",
+                              "examples": [
+                                "The Amazing Spider-Man (2018)"
+                              ]
+                            },
                             "slug": {
                               "type": [
                                 "string",
@@ -26798,6 +26804,7 @@
                           "required": [
                             "id",
                             "name",
+                            "display_name",
                             "slug",
                             "start_year",
                             "end_year",
