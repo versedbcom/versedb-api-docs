@@ -2,7 +2,7 @@
 
 The VerseDB API (`https://versedb.com/api/v1`) is a REST API for the VerseDB comic book database: read the full public catalog and build tools around your own data: collections, lists, pull lists, reading progress. Requests are authenticated with a personal access token.
 
-The rendered documentation is at [versedb.com/api/docs](https://versedb.com/api/docs).
+The rendered documentation is at [developers.versedb.com/docs/api](https://developers.versedb.com/docs/api).
 
 ## What is in this repository
 
