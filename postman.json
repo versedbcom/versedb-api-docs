@@ -4193,6 +4193,18 @@
                   "disabled": true
                 },
                 {
+                  "key": "key_issues",
+                  "value": "yes",
+                  "description": "Filter to key issues (yes) or every other issue (no). A key issue has at least one key reason.",
+                  "disabled": true
+                },
+                {
+                  "key": "key_kinds",
+                  "value": "first,death",
+                  "description": "Filter to key issues of any of these kinds, comma-separated. One or more of: appearance, first, first_cameo, first_full, first_team, story, origin, death, creator, market, media.",
+                  "disabled": true
+                },
+                {
                   "key": "grade_min",
                   "value": "9",
                   "description": "Filter to copies with a numeric grade at or above this value. PRO; ignored for other members.",
@@ -4234,7 +4246,7 @@
               }
             ],
             "body": null,
-            "description": "Returns the issues in the user's collection, newest added first, each with its issue, series and publisher.\n\nNeeds `read:user` or `read:showcase`. A `read:showcase` token gets each copy without\n`price_paid`, `estimated_value`, `value_last_updated`, `price_sold`, `sold_at`,\n`purchased_at`, `purchase_source`, `purchase_store`, `acquisition_method`,\n`comic_shop_id`, `comic_shop`, `notes`, `grader_notes`, `storage_location`,\n`custom_label`, `bagged_at`, `personal_rating`, `tags` or `loan`, and the `estimated_value`\nand `price_paid` sorts fall back to `date_added`."
+            "description": "Returns the issues in the user's collection, newest added first, each with its issue, series and publisher.\n\nNeeds `read:user` or `read:showcase`. A `read:showcase` token gets each copy without\n`price_paid`, `estimated_value`, `value_last_updated`, `price_sold`, `sold_at`,\n`purchased_at`, `purchase_source`, `purchase_store`, `acquisition_method`,\n`comic_shop_id`, `comic_shop`, `notes`, `grader_notes`, `storage_location`, `belongs_to`,\n`custom_label`, `bagged_at`, `personal_rating`, `tags`, `loan` or `custom_fields`, and the `estimated_value`\nand `price_paid` sorts fall back to `date_added`."
           },
           "response": []
         },
@@ -4388,6 +4400,28 @@
               }
             },
             "description": "Sets which covers of one issue the user is getting, replacing any earlier choice for that issue. Only variants of that issue count. Choosing exactly what the series' standing cover choice gives (`updatePullListItem`) clears the issue's own choice, so it follows the series again. Saving also takes the issue out of the user's skipped issues."
+          },
+          "response": []
+        },
+        {
+          "name": "List custom fields.",
+          "request": {
+            "url": {
+              "host": "{{baseUrl}}",
+              "path": "api/v1/user/collection-fields",
+              "query": [],
+              "raw": "{{baseUrl}}/api/v1/user/collection-fields",
+              "variable": []
+            },
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": null,
+            "description": "Returns the user's own custom fields for the copies in their collection, in the user's order. This list is the authority for the names: renaming a field or a choice does not change a copy's `updated_at`. Fields are made and changed on versedb.com and in the app, not here.\n\nNeeds `read:user`."
           },
           "response": []
         },
@@ -4725,7 +4759,7 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\n    \"variant_id\": 42,\n    \"condition\": \"NM\",\n    \"notes\": \"First print, great condition\",\n    \"price_paid\": 3.99,\n    \"format\": \"standard\",\n    \"purchase_source\": \"comic_shop\",\n    \"purchase_store\": \"Third Eye Comics\",\n    \"custom_label\": \"Longbox A / row 3\",\n    \"bagged_at\": \"2024-07-01\",\n    \"personal_rating\": 4.5,\n    \"tags\": [\n        \"key\"\n    ],\n    \"comic_shop_id\": 412,\n    \"acquisition_method\": \"purchase\",\n    \"purchased_at\": \"2024-06-15\",\n    \"storage_location\": \"Long box #3\",\n    \"is_signed\": false,\n    \"signed_by\": \"Stan Lee\",\n    \"is_variant\": false,\n    \"variant_description\": \"Skottie Young baby variant\",\n    \"variant_type\": \"cover_variant\",\n    \"graded\": false,\n    \"grade_score\": \"9.8\",\n    \"grading_company\": \"CGC\",\n    \"grading_number\": \"1234567890\",\n    \"label_type\": \"universal\",\n    \"page_quality\": \"white\",\n    \"grader_notes\": \"Marvel Value Stamp #16 intact\",\n    \"print_number\": \"1st\",\n    \"signature_witness\": \"witnessed_in_person\",\n    \"estimated_value\": 25,\n    \"for_sale\": false,\n    \"status\": \"sold\",\n    \"sold_at\": \"2026-08-14\",\n    \"price_sold\": 40,\n    \"for_trade\": false\n}",
+              "raw": "{\n    \"variant_id\": 42,\n    \"condition\": \"NM\",\n    \"notes\": \"First print, great condition\",\n    \"price_paid\": 3.99,\n    \"format\": \"standard\",\n    \"purchase_source\": \"comic_shop\",\n    \"purchase_store\": \"Third Eye Comics\",\n    \"custom_label\": \"Longbox A / row 3\",\n    \"bagged_at\": \"2024-07-01\",\n    \"personal_rating\": 4.5,\n    \"tags\": [\n        \"key\"\n    ],\n    \"comic_shop_id\": 412,\n    \"acquisition_method\": \"purchase\",\n    \"purchased_at\": \"2024-06-15\",\n    \"storage_location\": \"Long box #3\",\n    \"belongs_to\": \"Alex\",\n    \"is_signed\": false,\n    \"signed_by\": \"Stan Lee\",\n    \"is_variant\": false,\n    \"variant_description\": \"Skottie Young baby variant\",\n    \"variant_type\": \"cover_variant\",\n    \"graded\": false,\n    \"grade_score\": \"9.8\",\n    \"grading_company\": \"CGC\",\n    \"grading_number\": \"1234567890\",\n    \"label_type\": \"universal\",\n    \"page_quality\": \"white\",\n    \"grader_notes\": \"Marvel Value Stamp #16 intact\",\n    \"print_number\": \"1st\",\n    \"signature_witness\": \"witnessed_in_person\",\n    \"estimated_value\": 25,\n    \"for_sale\": false,\n    \"status\": \"sold\",\n    \"sold_at\": \"2026-08-14\",\n    \"price_sold\": 40,\n    \"for_trade\": false\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -4821,7 +4855,7 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\n    \"variant_id\": 42,\n    \"condition\": \"NM\",\n    \"notes\": \"First print, great condition\",\n    \"price_paid\": 3.99,\n    \"format\": \"standard\",\n    \"purchase_source\": \"comic_shop\",\n    \"purchase_store\": \"Third Eye Comics\",\n    \"custom_label\": \"Longbox A / row 3\",\n    \"bagged_at\": \"2024-07-01\",\n    \"personal_rating\": 4.5,\n    \"tags\": [\n        \"key\"\n    ],\n    \"comic_shop_id\": 412,\n    \"acquisition_method\": \"purchase\",\n    \"purchased_at\": \"2024-06-15\",\n    \"storage_location\": \"Long box #3\",\n    \"is_signed\": false,\n    \"signed_by\": \"Stan Lee\",\n    \"is_variant\": false,\n    \"variant_description\": \"Skottie Young baby variant\",\n    \"variant_type\": \"cover_variant\",\n    \"graded\": false,\n    \"grade_score\": \"9.8\",\n    \"grading_company\": \"CGC\",\n    \"grading_number\": \"1234567890\",\n    \"label_type\": \"universal\",\n    \"page_quality\": \"white\",\n    \"grader_notes\": \"Marvel Value Stamp #16 intact\",\n    \"print_number\": \"1st\",\n    \"signature_witness\": \"witnessed_in_person\",\n    \"estimated_value\": 25,\n    \"for_sale\": false,\n    \"status\": \"sold\",\n    \"sold_at\": \"2026-08-14\",\n    \"price_sold\": 40,\n    \"for_trade\": false,\n    \"is_read\": true,\n    \"read_at\": \"2024-06-15\",\n    \"read_undated\": true\n}",
+              "raw": "{\n    \"variant_id\": 42,\n    \"condition\": \"NM\",\n    \"notes\": \"First print, great condition\",\n    \"price_paid\": 3.99,\n    \"format\": \"standard\",\n    \"purchase_source\": \"comic_shop\",\n    \"purchase_store\": \"Third Eye Comics\",\n    \"custom_label\": \"Longbox A / row 3\",\n    \"bagged_at\": \"2024-07-01\",\n    \"personal_rating\": 4.5,\n    \"tags\": [\n        \"key\"\n    ],\n    \"comic_shop_id\": 412,\n    \"acquisition_method\": \"purchase\",\n    \"purchased_at\": \"2024-06-15\",\n    \"storage_location\": \"Long box #3\",\n    \"belongs_to\": \"Alex\",\n    \"is_signed\": false,\n    \"signed_by\": \"Stan Lee\",\n    \"is_variant\": false,\n    \"variant_description\": \"Skottie Young baby variant\",\n    \"variant_type\": \"cover_variant\",\n    \"graded\": false,\n    \"grade_score\": \"9.8\",\n    \"grading_company\": \"CGC\",\n    \"grading_number\": \"1234567890\",\n    \"label_type\": \"universal\",\n    \"page_quality\": \"white\",\n    \"grader_notes\": \"Marvel Value Stamp #16 intact\",\n    \"print_number\": \"1st\",\n    \"signature_witness\": \"witnessed_in_person\",\n    \"estimated_value\": 25,\n    \"for_sale\": false,\n    \"status\": \"sold\",\n    \"sold_at\": \"2026-08-14\",\n    \"price_sold\": 40,\n    \"for_trade\": false,\n    \"is_read\": true,\n    \"read_at\": \"2024-06-15\",\n    \"read_undated\": true\n}",
               "options": {
                 "raw": {
                   "language": "json"
