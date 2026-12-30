@@ -27673,6 +27673,19 @@
                           "items": {
                             "type": "object",
                             "properties": {
+                              "target_type": {
+                                "type": "string",
+                                "enum": [
+                                  "Issue",
+                                  "IssueVariant"
+                                ]
+                              },
+                              "target_id": {
+                                "type": "string"
+                              },
+                              "edition_label": {
+                                "type": "string"
+                              },
                               "id": {
                                 "type": [
                                   "integer",
@@ -30064,6 +30077,19 @@
                           "items": {
                             "type": "object",
                             "properties": {
+                              "target_type": {
+                                "type": "string",
+                                "enum": [
+                                  "Issue",
+                                  "IssueVariant"
+                                ]
+                              },
+                              "target_id": {
+                                "type": "string"
+                              },
+                              "edition_label": {
+                                "type": "string"
+                              },
                               "id": {
                                 "type": [
                                   "integer",
@@ -32087,6 +32113,19 @@
                           "items": {
                             "type": "object",
                             "properties": {
+                              "target_type": {
+                                "type": "string",
+                                "enum": [
+                                  "Issue",
+                                  "IssueVariant"
+                                ]
+                              },
+                              "target_id": {
+                                "type": "string"
+                              },
+                              "edition_label": {
+                                "type": "string"
+                              },
                               "id": {
                                 "type": [
                                   "integer",
@@ -33775,6 +33814,19 @@
                           "items": {
                             "type": "object",
                             "properties": {
+                              "target_type": {
+                                "type": "string",
+                                "enum": [
+                                  "Issue",
+                                  "IssueVariant"
+                                ]
+                              },
+                              "target_id": {
+                                "type": "string"
+                              },
+                              "edition_label": {
+                                "type": "string"
+                              },
                               "id": {
                                 "type": [
                                   "integer",
@@ -36026,6 +36078,19 @@
                           "items": {
                             "type": "object",
                             "properties": {
+                              "target_type": {
+                                "type": "string",
+                                "enum": [
+                                  "Issue",
+                                  "IssueVariant"
+                                ]
+                              },
+                              "target_id": {
+                                "type": "string"
+                              },
+                              "edition_label": {
+                                "type": "string"
+                              },
                               "id": {
                                 "type": [
                                   "integer",
