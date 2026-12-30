@@ -25,3 +25,27 @@ order: 3
 **Let a member connect your site** (no token to paste). Send the member to `https://versedb.com/connect` with an HTTPS `redirect_uri`, a `state` and a PKCE `code_challenge` (S256); they approve on versedb.com and come back with a single-use `code`, which your server exchanges at `POST /api/v1/connect/token` for a one-year token with `read:public` and `read:showcase`. The steps are under [Connect to VerseDB](connect.md).
 
 **Manage lists** (requires the `write:list` scope). `POST /api/v1/lists` creates a list, `POST /api/v1/lists/{list}/items` adds entries, `PUT .../items/reorder` reorders them. Browse public lists with `GET /api/v1/lists` or the platform-curated `GET /api/v1/lists/system`.
+
+## Custom fields on copies
+
+Create your fields in Collection Settings on versedb.com or in the VerseDB app. The API lists the definitions and reads or fills values on copies. It does not create fields.
+
+With a token holding `read:user`, call `GET /api/v1/user/collection-fields` to get each field's ID, name, type, position and, for a choice field, its choices. Store field and choice IDs in your integration. Names can change without changing a copy's `updated_at`, so refresh the definitions when you need current names.
+
+On an add or update of a copy, send `custom_fields` in the JSON body as a list of `{id, value}` entries. Use a token with `write:collection` or `write:lists`. This example sets a text field, a number and a checkbox.
+
+```json
+{
+  "custom_fields": [
+    {"id": 12, "value": "Birthday gift"},
+    {"id": 13, "value": 25.5},
+    {"id": 14, "value": true}
+  ]
+}
+```
+
+The list merges into the copy's saved values. A field left out keeps its value. `null` or blank text clears the named field. Sending `tags` replaces its list. A choice field accepts a choice ID or a name in any capitalization. The response gives you the name in `value` and the ID in `choice_id`. An archived choice can stay on a copy that already holds it, but cannot be newly assigned.
+
+Setting a value needs PRO. Without PRO, that write returns HTTP 403 with `"error": "pro_required"`. Clearing a value or sending back the value already held does not need PRO. Invalid entries return HTTP 422 with an error on `custom_fields.N.id` or `custom_fields.N.value`, where `N` is the entry's position starting at zero.
+
+A full copy response includes `custom_fields` only for a token with `read:user`. Each filled field has `id`, `name`, `type`, `value` and `choice_id`. The list is empty when the copy has no values. Tokens with only showcase or write access receive no custom field values. Keep private field values out of public collection displays.
