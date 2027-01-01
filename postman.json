@@ -389,6 +389,12 @@
                   "disabled": true
                 },
                 {
+                  "key": "is_webtoon",
+                  "value": "true",
+                  "description": "Return only webtoons, whose issues are episodes (true), or only the series that are not (false).",
+                  "disabled": true
+                },
+                {
                   "key": "publication_type",
                   "value": "limited_series",
                   "description": "Filter by publication type (regular_series, limited_series, one_shot, graphic_novel, graphic_novel_series, collected_edition, special).",
