@@ -2251,6 +2251,48 @@
           "response": []
         },
         {
+          "name": "Get issues in story arc reading order",
+          "request": {
+            "url": {
+              "host": "{{baseUrl}}",
+              "path": "api/v1/story-arcs/:storyArc_id/issues",
+              "query": [
+                {
+                  "key": "limit",
+                  "value": "20",
+                  "description": "Issues per page (default 20, maximum 50).",
+                  "disabled": true
+                },
+                {
+                  "key": "page",
+                  "value": "1",
+                  "description": "Page number; meta.last_page says where the list ends.",
+                  "disabled": true
+                }
+              ],
+              "raw": "{{baseUrl}}/api/v1/story-arcs/:storyArc_id/issues",
+              "variable": [
+                {
+                  "id": "storyArc_id",
+                  "key": "storyArc_id",
+                  "value": "16",
+                  "description": "The story arc ID."
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": null,
+            "description": "Returns live issues in reading order. Ties in issue_order are sorted by release date, then issue ID. Missing positions and dates sort last. meta.ordered_count is the number of live issues with a stored position across all pages. It is zero for an unnumbered arc. meta.has_reading_order is true when the positions run from 1 through the total without gaps or duplicates. Requires read:public."
+          },
+          "response": []
+        },
+        {
           "name": "Get story arc detail.",
           "request": {
             "url": {
